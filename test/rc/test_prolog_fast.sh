@@ -5,9 +5,11 @@ builder=${1:-"$root/bin/rc-build"}
 case "$builder" in /*) ;; *) builder="$PWD/$builder" ;; esac
 export RC_PROLOG_ROOT="$root" RC_PROLOG_BUILDER="$builder"
 exec python3 - <<'PY'
-import os,re,subprocess,tempfile
+import os,re,subprocess,sys,tempfile
 from pathlib import Path
-root=Path(os.environ['RC_PROLOG_ROOT']);kernel=(root/'shen/src/kl/prolog.kl').read_text()
+root=Path(os.environ['RC_PROLOG_ROOT'])
+sys.path.insert(0,str(root/'scripts'));from release_manifest import load_release
+kernel=(root/load_release(root=root)['kernel_directory']/'prolog.kl').read_text()
 def definition(name):
  start=kernel.index('(defun '+name+' ');return kernel[start:kernel.index('\n\n',start)]
 def wrapped(text):

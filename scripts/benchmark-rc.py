@@ -18,7 +18,7 @@ import statistics
 import subprocess
 import time
 import platform
-from release_manifest import load_release, prepare_suite, validate_suite, inventory
+from release_manifest import load_release, prepare_suite, validate_suite, inventory, selected_manifest
 
 
 def digest(path):
@@ -73,7 +73,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--manifest', type=Path, default=Path(__file__).resolve().parents[1] / 'shen/releases/shenoskernel-43.4.json')
+    parser.add_argument('--manifest', type=Path, default=selected_manifest())
     parser.add_argument('--suite', type=Path, help='Must match the selected manifest suite')
     parser.add_argument('--timeout', type=float, default=400)
     parser.add_argument('--output-mib', type=int, default=64)

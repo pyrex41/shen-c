@@ -66,15 +66,23 @@ add_executable(test_rc_native_compile test/rc/test_native_compile.c)
 target_link_libraries(test_rc_native_compile PRIVATE shenrc)
 add_test(NAME rc_native_compile COMMAND test_rc_native_compile)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
-set(SHEN_RELEASE_MANIFEST "${CMAKE_CURRENT_SOURCE_DIR}/shen/releases/shenoskernel-43.4.json" CACHE FILEPATH "Pinned kernel/suite release")
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${SHEN_RELEASE_MANIFEST}" scripts/release_manifest.py)
+set(SHEN_KERNEL "$ENV{SHEN_KERNEL}" CACHE STRING "Embedded kernel version (empty: the default, 43.7)")
+set(SHEN_RELEASE_MANIFEST "" CACHE FILEPATH "Pinned kernel/suite release; overrides SHEN_KERNEL")
+set(RC_RELEASE_MANIFEST_PATH "${SHEN_RELEASE_MANIFEST}")
+if(NOT RC_RELEASE_MANIFEST_PATH)
+  execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/scripts/release_manifest.py"
+    --kernel "${SHEN_KERNEL}"
+    OUTPUT_VARIABLE RC_RELEASE_MANIFEST_NAME OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
+  set(RC_RELEASE_MANIFEST_PATH "${CMAKE_CURRENT_SOURCE_DIR}/${RC_RELEASE_MANIFEST_NAME}")
+endif()
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${RC_RELEASE_MANIFEST_PATH}" scripts/release_manifest.py)
 execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/scripts/release_manifest.py"
-  --manifest "${SHEN_RELEASE_MANIFEST}" --kernel-inputs
+  --manifest "${RC_RELEASE_MANIFEST_PATH}" --kernel-inputs
   OUTPUT_VARIABLE RC_KERNEL_INPUTS_TEXT OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
 separate_arguments(RC_KERNEL_INPUTS UNIX_COMMAND "${RC_KERNEL_INPUTS_TEXT}")
 list(TRANSFORM RC_KERNEL_INPUTS PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/")
 execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/scripts/release_manifest.py"
-  --manifest "${SHEN_RELEASE_MANIFEST}" --header "${CMAKE_CURRENT_BINARY_DIR}/release.h"
+  --manifest "${RC_RELEASE_MANIFEST_PATH}" --header "${CMAKE_CURRENT_BINARY_DIR}/release.h"
   COMMAND_ERROR_IS_FATAL ANY)
 add_executable(rc-build tools/rc-build.c)
 target_include_directories(rc-build PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")

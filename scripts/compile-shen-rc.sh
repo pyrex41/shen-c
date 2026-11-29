@@ -30,8 +30,24 @@ builder = Path(os.environ.get('RC_BUILDER', prefix / 'bin/rc-build')).resolve()
 source = args.source.resolve()
 output = args.output.resolve()
 sys.path.insert(0, str(home / 'scripts'))
-from release_manifest import load_release, kernel_files
-release = load_release(Path(os.environ.get('SHEN_RELEASE_MANIFEST', home / 'shen/releases/shenoskernel-43.4.json')), home)
+from release_manifest import load_release, kernel_files, kernel_versions
+
+def cli_kernel():
+    """The version of the kernel built into the CLI, or None if it cannot say."""
+    try:
+        text = subprocess.run([str(cli), 'eval', '-e', '(version)'], stdin=subprocess.DEVNULL,
+                              capture_output=True, text=True, timeout=120).stdout.strip().strip('"')
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return text if text in kernel_versions(home) else None
+
+# The frontend is the CLI's own kernel, so by default the application gets the
+# same one. SHEN_KERNEL or SHEN_RELEASE_MANIFEST selects another.
+if not os.environ.get('SHEN_RELEASE_MANIFEST') and not os.environ.get('SHEN_KERNEL'):
+    version = cli_kernel()
+    if version:
+        os.environ['SHEN_KERNEL'] = version
+release = load_release(root=home)
 kernel = [home / name for name in kernel_files(release)]
 
 def digest(path):

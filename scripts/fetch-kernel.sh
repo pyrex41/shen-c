@@ -2,7 +2,7 @@
 # Vendor a pinned ShenOSKernel release byte for byte.
 #
 # USAGE
-#   scripts/fetch-kernel.sh [--check] [--version 43.4|43.2|43.1-ec16a9f|43.1] [ShenOSKernel-VERSION.tar.gz]
+#   scripts/fetch-kernel.sh [--check] [--version 43.7|43.4|43.2|43.1-ec16a9f|43.1] [ShenOSKernel-VERSION.tar.gz]
 #
 # With no archive the release asset is downloaded. Its SHA-256 is verified
 # before extraction. Without --check the vendored trees are replaced by the
@@ -10,7 +10,14 @@
 # difference. The port boot module (shen/src/port) is not part of a release
 # and is never touched.
 #
-# 43.4 (default): Shen-Language/shen-sources release shen-43.4 (commit
+# The default is $SHEN_KERNEL, else 43.7.
+#
+# 43.7: Shen-Language/shen-sources release shen-43.7 (commit
+# 7b1d1305a4acab575cffda344c6048b14b0e37c7); (version) is "43.7":
+#   klambda/*.kl and LICENSE.txt -> shen/releases/43.7/kl/
+#   sources/                     -> shen/releases/43.7/shen/
+#   tests/                       -> shen/test/43.7/
+# 43.4: Shen-Language/shen-sources release shen-43.4 (commit
 # f34b307b490880eedcfe1f5e5d3cc24ca3d2602e); (version) is "43.4":
 #   klambda/*.kl and LICENSE.txt -> shen/src/kl/
 #   sources/                     -> shen/src/shen/
@@ -33,7 +40,7 @@
 set -eu
 
 check=0
-KERNEL_VERSION=43.4
+KERNEL_VERSION=${SHEN_KERNEL:-43.7}
 while [ $# -gt 0 ]; do
   case $1 in
     --check) check=1; shift ;;
@@ -43,6 +50,11 @@ while [ $# -gt 0 ]; do
 done
 
 case $KERNEL_VERSION in
+  43.7)
+    KERNEL_REPO=Shen-Language/shen-sources KERNEL_TAG=shen-43.7
+    KERNEL_COMMIT=7b1d1305a4acab575cffda344c6048b14b0e37c7
+    KERNEL_SHA256=55911dd95b719aa0eaeff8fbd926fcbbb9cfafab04dc01f6e283750b9461e487
+    KL_DIR=shen/releases/43.7/kl SOURCES_DIR=shen/releases/43.7/shen TESTS_DIR=shen/test/43.7 ;;
   43.4)
     KERNEL_REPO=Shen-Language/shen-sources KERNEL_TAG=shen-43.4
     KERNEL_COMMIT=f34b307b490880eedcfe1f5e5d3cc24ca3d2602e
@@ -64,7 +76,7 @@ case $KERNEL_VERSION in
     KERNEL_COMMIT=715824a52b55e9c81a9501df8548ff3edd8411f5
     KERNEL_SHA256=900eedef44f440af78f9395ed06e689ce1604546fc309f5bc7c8bc84cc651920
     KL_DIR=shen/releases/43.1/kl SOURCES_DIR= TESTS_DIR=shen/test/43.1 ;;
-  *) echo "error: unknown kernel version $KERNEL_VERSION" >&2; exit 2 ;;
+  *) echo "error: unknown kernel version $KERNEL_VERSION; supported: 43.7 43.4 43.2 43.1-ec16a9f 43.1" >&2; exit 2 ;;
 esac
 KERNEL_FOLDER=ShenOSKernel-$KERNEL_VERSION
 KERNEL_URL=https://github.com/$KERNEL_REPO/releases/download/$KERNEL_TAG/$KERNEL_FOLDER.tar.gz

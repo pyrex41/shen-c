@@ -82,6 +82,18 @@ static bool kernel_only(RcContext *ctx,const char *root,const char *output,RcEmi
 done:
   release_forms(forms,n); return ok;
 }
+/* Yggdrasil manifest versions this builder reads. Hand-written and
+ * rc.manifest.txt inputs carry none. */
+static bool known_manifest_version(const char *v) {
+  static const char *known[]={"1","2","3","4"};
+  for(size_t i=0;i<sizeof(known)/sizeof(*known);i++) if(!strcmp(v,known[i])) return true;
+  return false;
+}
+/* Slices from other kernels still build; they are only untested here. */
+static void check_kernel_version(const char *v) {
+  if(strcmp(v,"43.4")&&strcmp(v,"43.7"))
+    fprintf(stderr,"rc-build: warning: kernel-version %s is not certified (certified: 43.4, 43.7)\n",v);
+}
 static bool build_app(RcContext *ctx,const char *input,const char *output,RcEmitOptions *options,bool acyclic,const char *events_override) {
   char home[4096],src[4096],dest[4096],kernel[1024]="kernel.kl",init[1024]="",events_file[1024]="",source_format[1024]="",users[256][1024]; int nu=0;
   const char *env=getenv("SHEN_C_HOME"); if(!env||!*env) env=".";
@@ -92,7 +104,11 @@ static bool build_app(RcContext *ctx,const char *input,const char *output,RcEmit
     char line[4096];
     while(fgets(line,sizeof(line),mf)) {
       line[strcspn(line,"\r\n")]=0; char *eq=strchr(line,'='); if(!eq||line[0]=='#') continue; *eq++=0;
-      if(!strcmp(line,"kernel")) snprintf(kernel,sizeof(kernel),"%s",eq);
+      if(!strcmp(line,"manifest-version")) {
+        if(!known_manifest_version(eq)) { fclose(mf); rc_error(ctx,"unknown manifest-version %s (known: 1, 2, 3, 4)",eq); return false; }
+      }
+      else if(!strcmp(line,"kernel-version")) check_kernel_version(eq);
+      else if(!strcmp(line,"kernel")) snprintf(kernel,sizeof(kernel),"%s",eq);
       else if(!strcmp(line,"init")) snprintf(init,sizeof(init),"%s",eq);
       else if(!strcmp(line,"source-events")) snprintf(events_file,sizeof(events_file),"%s",eq);
       else if(!strcmp(line,"source-format")) snprintf(source_format,sizeof(source_format),"%s",eq);

@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "kernel_version": "43.7",
+  "lineage": "community ShenOSKernel: the official Shen-Language/shen-sources release shen-43.7 (commit 7b1d1305a4acab575cffda344c6048b14b0e37c7), byte for byte",
+  "kernel_directory": "shen/releases/43.7/kl",
+  "modules": [
+    "sys",
+    "writer",
+    "core",
+    "reader",
+    "declarations",
+    "toplevel",
+    "macros",
+    "load",
+    "prolog",
+    "sequent",
+    "track",
+    "t-star",
+    "yacc",
+    "types",
+    "dict",
+    "init",
+    "stlib",
+    "extension-features",
+    "extension-expand-dynamic",
+    "extension-launcher",
+    "extension-programmable-pattern-matching",
+    "extension-namespaces",
+    "extension-type-annotations"
+  ],
+  "port_modules": [
+    "shen/src/port/shen-c-boot.kl"
+  ],
+  "suite_directory": "shen/test/43.7",
+  "suite_entrypoint": "runme.shen",
+  "suite_test_source": "kerneltests.shen",
+  "expected_tests": 154,
+  "reports": [
+    {
+      "label": "S43.1 public functions",
+      "assertions": 5
+    },
+    {
+      "label": "datatype side-condition keywords",
+      "assertions": 2
+    },
+    {
+      "label": "context macro list tails",
+      "assertions": 4
+    },
+    {
+      "label": "lambda table updates",
+      "assertions": 6
+    },
+    {
+      "label": "type declaration variancy",
+      "assertions": 3
+    },
+    {
+      "label": "cartesian product",
+      "assertions": 2
+    },
+    {
+      "label": "powerset",
+      "assertions": 2
+    },
+    {
+      "label": "bubble sort",
+      "assertions": 4
+    },
+    {
+      "label": "spreadsheet",
+      "assertions": 2
+    },
+    {
+      "label": "primes",
+      "assertions": 7
+    },
+    {
+      "label": "semantic nets",
+      "assertions": 6
+    },
+    {
+      "label": "einsteins riddle",
+      "assertions": 2
+    },
+    {
+      "label": "Prolog call",
+      "assertions": 4
+    },
+    {
+      "label": "Prolog cut",
+      "assertions": 2
+    },
+    {
+      "label": "Prolog naive reverse",
+      "assertions": 2
+    },
+    {
+      "label": "findall in Prolog",
+      "assertions": 2
+    },
+    {
+      "label": "Prolog tableau",
+      "assertions": 3
+    },
+    {
+      "label": "proplog",
+      "assertions": 6
+    },
+    {
+      "label": "metaprogramming",
+      "assertions": 2
+    },
+    {
+      "label": "binary number datatype",
+      "assertions": 4
+    },
+    {
+      "label": "calculator",
+      "assertions": 2
+    },
+    {
+      "label": "structures 1",
+      "assertions": 5
+    },
+    {
+      "label": "structures 2",
+      "assertions": 5
+    },
+    {
+      "label": "classes 1",
+      "assertions": 6
+    },
+    {
+      "label": "classes 2",
+      "assertions": 5
+    },
+    {
+      "label": "abstract datatypes",
+      "assertions": 2
+    },
+    {
+      "label": "yacc",
+      "assertions": 13
+    },
+    {
+      "label": "N Queens",
+      "assertions": 5
+    },
+    {
+      "label": "search",
+      "assertions": 3
+    },
+    {
+      "label": "montague",
+      "assertions": 3
+    },
+    {
+      "label": "c-",
+      "assertions": 2
+    },
+    {
+      "label": "L interpreter",
+      "assertions": 5
+    },
+    {
+      "label": "proof assistant",
+      "assertions": 3
+    },
+    {
+      "label": "quantifier machine",
+      "assertions": 4
+    },
+    {
+      "label": "depth first search",
+      "assertions": 5
+    },
+    {
+      "label": "secd",
+      "assertions": 5
+    },
+    {
+      "label": "unification",
+      "assertions": 4
+    },
+    {
+      "label": "total in Prolog",
+      "assertions": 2
+    },
+    {
+      "label": "Prolog fork",
+      "assertions": 2
+    },
+    {
+      "label": "Prolog interpreter",
+      "assertions": 3
+    }
+  ],
+  "kernel_sha256": {
+    "shen/releases/43.7/kl/LICENSE.txt": "aec4473b0b8990ce8ab3344f75cdc0ec11da50020405a44b4b50453789dbf948",
+    "shen/releases/43.7/kl/core.kl": "f5795a451f457a0c71dbc37fad0306bada509c9c5fc0b7bf4120ed25367072fa",
+    "shen/releases/43.7/kl/declarations.kl": "d8126bd1bb4af11c7decd47270e859df59df79f6bbfd09d5d51fc3fd15b98dfb",
+    "shen/releases/43.7/kl/dict.kl": "a331d49350891e4b159e3e5ca51336e21186f593af5174aba954bf9420344625",
+    "shen/releases/43.7/kl/extension-expand-dynamic.kl": "402546ef108cfa00ba4dc35ad651ebbb83426944a73ec1de4b94172c0e2ece9e",
+    "shen/releases/43.7/kl/extension-features.kl": "762b438b8ece67914109348e4cd903364c2ac07f833d3f247cc386627fb0c4da",
+    "shen/releases/43.7/kl/extension-launcher.kl": "1ab70f2246b9ea081236a2ca483446a126ca05e692f5cacc2e7f37755eb77e65",
+    "shen/releases/43.7/kl/extension-namespaces.kl": "9f2ef70f9cf669bb60a258aacebd8bf3a78837d4534a1fa0a3e5d8602f78a8c5",
+    "shen/releases/43.7/kl/extension-programmable-pattern-matching.kl": "04c991519ed8308887252109606037243dc0b5450b6c6bcfb8b5d22d60acf65d",
+    "shen/releases/43.7/kl/extension-type-annotations.kl": "23104419b072f4c54e5d12c978b85e5925a60e7e12f07e6404d7369c6a85cb6c",
+    "shen/releases/43.7/kl/init.kl": "ac5579e004602f394bd60a928b98b016f93fbe7e39ab90bc5b27e3d18962b376",
+    "shen/releases/43.7/kl/load.kl": "6bd0ea6edfa23ce90bc797db75de74318fe170b90b82e20a3caac0f48445a0ef",
+    "shen/releases/43.7/kl/macros.kl": "076eec9a78e967aa26eedce59a88a1eedc2eff8abdb349c3e27c1cf2e1ef0b61",
+    "shen/releases/43.7/kl/prolog.kl": "3bff799fcf08f3200d99be2add455baf3515daf3cbe625a3ad02a6328385151d",
+    "shen/releases/43.7/kl/reader.kl": "77441ce0c39090e9bffee2099f738311c777c774331da03b74c81822e40bb440",
+    "shen/releases/43.7/kl/sequent.kl": "724d6c88cd10e2c0aa201fea2903ae1fa86a1d4159553738f1cfa8d05b2973a5",
+    "shen/releases/43.7/kl/stlib.kl": "817d17f95993b4efd388fac5be66d51ddb23cea2be911f54233587a4f7948069",
+    "shen/releases/43.7/kl/sys.kl": "a7faffb59597f31eb9be7a0bd1c8003d79286878f7bf86f93c68d4db647dda24",
+    "shen/releases/43.7/kl/t-star.kl": "301d770191a61e92173bea7e767ec06e918fef52d3b90be3f23c00e72f98d5de",
+    "shen/releases/43.7/kl/toplevel.kl": "9059e5d4f5c1be468ec4b3665dd67df44e87c3635b8ce96d436423cff5e9f4b0",
+    "shen/releases/43.7/kl/track.kl": "b9cf8fd14fc247557e2248248ed52c58f0d7b72f2d50cc061363d1be1251b9a7",
+    "shen/releases/43.7/kl/types.kl": "e6937b031a937fe20cd5f8c0392e3a12012b8034c694b3d69bc3dad04cc1c143",
+    "shen/releases/43.7/kl/writer.kl": "f88e188b402e9073d001064cbbec87a4e61fb7324449bcc823691ab227b36b02",
+    "shen/releases/43.7/kl/yacc.kl": "bd178ad4cf028115fabd1e7f3b00f202f73be1380b71a6111de3a0ce0bf30ad8"
+  },
+  "suite_sha256": {
+    "shen/test/43.7/README": "e8a1fec85c60815bef83f93ed55ac4b2fb7da96a4ba702cade9a7a64e2d3031b",
+    "shen/test/43.7/benchmark-coverage.shen": "c2518a7b8842fa636f724557cacfc610b5318ffeef2f9ca02ee78c0d2ab64d94",
+    "shen/test/43.7/binary.shen": "a5f6ead2f593a286baefdc7a10db6750914e455f047f602b26b73e6cfd1d29e6",
+    "shen/test/43.7/bubble version 1.shen": "78d6c11cf2dd702669cbb4184f6d6d9b8c4ca8443d7855e15e02109213ffc74d",
+    "shen/test/43.7/bubble version 2.shen": "0de26f85854db341fe5198fc19280a29b4d5ef01230fca3142f2c7be7ed97dd2",
+    "shen/test/43.7/c-minus.shen": "eaa432cc7929387c3ba7acc4c757310605d5120c1153468efafca8c1a8baa304",
+    "shen/test/43.7/calculator.shen": "5075310707a69ab358cde1ab44070ee4e1065c2ebcdebf32b8170ac47aa3ff43",
+    "shen/test/43.7/call.shen": "0c161f6e9d2305c40aaff2c967b21444efa7835a0a80450c2464c4b67915e61a",
+    "shen/test/43.7/cartprod.shen": "c310ada9edc01a2526e5b7b3c719905266566664fe60562a17032f0063a91f05",
+    "shen/test/43.7/change.shen": "867c6b4fd8b7959e964462f5757eb09cc6a9aaff92411a30b77e7276c310f251",
+    "shen/test/43.7/classes-defaults.shen": "fe509bfcfb63af41dadf1fcfaa3bfe652f2a2009ac3dfefc5a3812294e95ed81",
+    "shen/test/43.7/classes-inheritance.shen": "9f6aaf4f323d7bf982f3997fdef26b2b7e37fb90356250c75f8b2fada295d799",
+    "shen/test/43.7/classes-typed.shen": "146ec2ee81190edea0b390d4c23bbfc46978426a40108fbf7684745604c71de5",
+    "shen/test/43.7/classes-untyped.shen": "ec390fd2da354d5562f2585ed5b7d63809e0acaf444d036a9f5b695c38d83517",
+    "shen/test/43.7/cut.shen": "8cf0bd81e2943c12367aedbb41ee1f3253b760cf1be6a349c6923e1b2ed22e8d",
+    "shen/test/43.7/depth.shen": "ae9d275fa5d328ea73cac99db36563bb2e38827a864cfb24d9fa062d2531a035",
+    "shen/test/43.7/einsteins-riddle.shen": "75b9e58b9f65d377904b67e67201c24a02d805d0b44d3c78005488fd47940384",
+    "shen/test/43.7/extensions/expand-dynamic/tests.shen": "c1af61819fa4dc1251233f52962d552be56be4299c7339c33d4d4b9ab4e3438f",
+    "shen/test/43.7/extensions/features/tests.shen": "278965f458c2604a59133ce3cbe563c88b1e8b2f972fcdfeb5ae97cf6b66c546",
+    "shen/test/43.7/extensions/harness.shen": "f9b97123491b961f78955c1f5808e247517a6eb9efe167d40aba4d0a295d5a95",
+    "shen/test/43.7/extensions/namespaces/code.shen": "bd1a77ac57dd85b6e283e6af114bef1e6ce36e104eb49a07a40afadbae4fd821",
+    "shen/test/43.7/extensions/namespaces/macros.shen": "25fbbe7e78436d2fbbfc7a1d0a7f3fe0a656e1a5e535e7fd3ac752b30bd31674",
+    "shen/test/43.7/extensions/namespaces/tests.shen": "58f1eca0faff4fc4a4de7e38c9268eeb3e9ec629531dc856361303c8a8973566",
+    "shen/test/43.7/extensions/programmable-pattern-matching/code.shen": "738acbd0e1e9928f93168a05f77d2ae884fac0c33e60e708e04519206a7f4535",
+    "shen/test/43.7/extensions/programmable-pattern-matching/setup.shen": "1b477e6b1b580c125b5d0e30a780688983a22a4b3689fc8a7470a8ecdca7868e",
+    "shen/test/43.7/extensions/programmable-pattern-matching/tests.shen": "7e61ebcabe7034118555cf5ce1c636bc4520c507df66f5880d30d187c2c07e67",
+    "shen/test/43.7/extensions/programmable-pattern-matching/typed-code.shen": "25a0ed5ea9378742ccb3e9ad2781be3dac1f7a78e745bfbe9d843ce510f40b57",
+    "shen/test/43.7/extensions/programmable-pattern-matching/typed-invalid.shen": "e5262b547b0a0f40298508201b7d418dd9d0f5f209469ecccdd7f75cad345354",
+    "shen/test/43.7/extensions/runme.shen": "c06d91d36306653d4597f77bccd439f865dda9f5e5fb7078e52f4ddf324a3ada",
+    "shen/test/43.7/extensions/source-forms/fixtures/empty.shen": "d5fd571d123ccbad58fccad64bc034f5b04eaf6805eb496d9ae03368e515f0d8",
+    "shen/test/43.7/extensions/source-forms/fixtures/error.shen": "f4386a2f021d8631ac30a3002315a6f72c6f42b84a1ab915e08b6cdc36bd0e85",
+    "shen/test/43.7/extensions/source-forms/fixtures/input.shen": "80bc2e9f19cc89b80408fc8bdc8cd81fc63a353a7b748eea1df3bc1610239002",
+    "shen/test/43.7/extensions/source-forms/tests.shen": "2468486d20ecafc3533fcb7355633025ba53f85233df2043b56b82a2208cd32a",
+    "shen/test/43.7/extensions/type-annotations/code.shen": "fd562f465c463900b5544bce0dbc1a77458fae07e68579c3498e795279135932",
+    "shen/test/43.7/extensions/type-annotations/tests.shen": "64a502bafe87d908d3d6d610710defb7f9343896ed6ca4b45dc702dc0b3cce6e",
+    "shen/test/43.7/findall.shen": "157d59525bee9433b71f31f457e8c9d29f8bc754ca5db4bd779c2b3c7c993fc6",
+    "shen/test/43.7/fork.shen": "f30d2975ca1c91dc8732e33e118688316264f6cfb34af9c7416d214f61799233",
+    "shen/test/43.7/harness.shen": "a5913fcf768ed15cd8c23ed6c1a1ba0fc5604e822ac7a8759670ddb07542fa4c",
+    "shen/test/43.7/interpreter.shen": "3af7790f534066ed1adfdb5b6138432cfc68b42a10639659a72addedbccfec64",
+    "shen/test/43.7/kerneltests.shen": "1ada91765741a3e442e24eae4192d11a8e4e3fc3b42c0ed0edcb0745bf78bbac",
+    "shen/test/43.7/lisp.shen": "cbddb36f96e085a82d0b64c6b59309e1f61469e191e696c3ba58a94146187994",
+    "shen/test/43.7/metaprog.shen": "0e591ee38f1b80ff7ce4c435b164d2e93636296b5ca2a441f4b3af0400a0ac30",
+    "shen/test/43.7/minim.shen": "6d1270d96bd2c389c204833cac769313421f7d74a271f924218a67b198e41b72",
+    "shen/test/43.7/montague.shen": "6c0e5b3339e4f5e5bfa6ec1d00599aacddfbc0b67823c9eaa24cb55309c9dc01",
+    "shen/test/43.7/mutual.shen": "3fed754218fd651e581455cf7fbc0fbc3d9ee15e3d26b5f0e0361067b2aefbec",
+    "shen/test/43.7/n queens-axioms.shen": "80ba5610c9b8f2404a4dea1ac0a693f3e91bfb3fd0f5cec4a981fd59dcd8bb79",
+    "shen/test/43.7/n queens-r.shen": "886e4efe9cfb6bcbc7433084da28a3c000920a349f6fb13f620ca1620fbaab4d",
+    "shen/test/43.7/n queens.axioms": "4254b07e8b3e07530b7cb3aa95493199371adf8818b745efc8e2f718b1b6674b",
+    "shen/test/43.7/n queens.shen": "3b2b5e41dab8e8d259b7c65eb749456ff4bbd79acf3a0c1096482ca37f71462b",
+    "shen/test/43.7/nreverseprolog.shen": "23c42aeee50712377a9b53ffbd3159c9e88bff997d7d6b676cdc6c7c620bc731",
+    "shen/test/43.7/parseprolog.shen": "5f724668a0b94b1e5b9a94f568a05b4a708d43c31034f9ea28bfe894c9d47356",
+    "shen/test/43.7/parser.shen": "b2a5eeaca7603cd8a8557d50884d7447f0800e5b27becc4ca24bf36e1fe56775",
+    "shen/test/43.7/powerset.shen": "689eacf93b06ed8e428906a4b66c558f84c5658dad88003a30971c5410f1dd28",
+    "shen/test/43.7/prime.shen": "f49bcaf942ee2ebfde805a78cf9051c4d0e044ee8a3e1037c7d645de559dfbbc",
+    "shen/test/43.7/prolog.shen": "f6649743d00e5c11970a4c22dca9c26f3b99d4c8b590dcedf9725de6ca9bbc41",
+    "shen/test/43.7/prologinterp.shen": "aafefec60030a1cf13d4f79f559b3f6e5f429559687ea82f51ff272d36d5a67e",
+    "shen/test/43.7/proof assistant.shen": "a214f107470b51a874e9b9bd31b4f71c6b0e3046162fc93e608b36381398dde2",
+    "shen/test/43.7/propcalcprolog.shen": "10f1f55732f7a32d6fd8ed63c0f4f50b124b2c9bd1e8a4dfd8b42edd9706140c",
+    "shen/test/43.7/proplog version 1.shen": "958ac6d8a2799330c71ae80e3ff5ed209c3cffd9bcc0eb0c125b7891e4768a6f",
+    "shen/test/43.7/proplog version 2.shen": "4eba59d480d674f2a9bffc1b14219f1242ecb55fcd158bf162d812c6537fce00",
+    "shen/test/43.7/qmachine.shen": "b88cbe04751dab0783c6f45cd1017a0ea57e5d9dd3e0ebeb27978b35612ffe1f",
+    "shen/test/43.7/regressions/factoriser-cond.shen": "2bd62bbd641a6e99de3cf9d047ecf574dcc006592577b8370893531fa720f591",
+    "shen/test/43.7/regressions/long-forms.shen": "03eddafc2889ac0017da9833409882b71b10d20c3aae24fa99d85abf71a2ce2b",
+    "shen/test/43.7/runme.shen": "3fca9b4d50fb507d7eb011e4fd5a6e2da02c846d5520b7bd90414d141a580e06",
+    "shen/test/43.7/search.shen": "e6b894e547437040758150520586df4d1a7dcf65951d7dec7a96bd9392b8a37e",
+    "shen/test/43.7/secd1.shen": "78fcd9d43497c7db6b7f512c6b1dd27286274bf1f6fffa3b1d927a1297cff1eb",
+    "shen/test/43.7/semantic net.shen": "9211cce8163bb66681dc38eca77222569f4ecfba6add8fccdce26195c2bbee9b",
+    "shen/test/43.7/spreadsheet.shen": "b4d64418230d5735053fbf52561b2b402cbf2da4686631affc16972457a76293",
+    "shen/test/43.7/stack.shen": "0f7ad7deb3216390057cce8b6d4b3661ca0b3f37dcc0f4bcea282dfa4a4e185f",
+    "shen/test/43.7/streams.shen": "95ce76ffd1c1e6af759978ecbc2ce91f912c3c98765ab94228a76206f891bb40",
+    "shen/test/43.7/strings.shen": "a6f7e8c1669737a49dce8d72bdbce39d1d4d21d83e7467e9264f2014d370c0a7",
+    "shen/test/43.7/structures-typed.shen": "e87cf1cff5808e968c7b1cda556b8748b2a5e5362f110783b306ffdedd379e1f",
+    "shen/test/43.7/structures-untyped.shen": "62fe7ec80b396272bd0640342c18456ad524ef4cbc8f8007187bb24c1c2f7bf6",
+    "shen/test/43.7/tableauprolog.shen": "c4a14081d57a04f890447b6e6ac560909f23f85ad3b9d37ba2e65b0c98fec1cb",
+    "shen/test/43.7/totalprolog.shen": "948f72b450e6e552c61f3869f4fc28ed490126c32fa0d9175263149db7be62ea",
+    "shen/test/43.7/unification.shen": "b26e8dec050cbd40e99a202c56a86007276e9b90640b01f84978ddb7d0318064",
+    "shen/test/43.7/yacc.shen": "34dac587cba3712fd41ca2107eeae90b6dd79101fc3efdf935b9f475b1365e29"
+  },
+  "source_sha256": {
+    "shen/releases/43.7/shen/README.txt": "2f971c0ae8ae45a5b0ac894e06d2199a07e208fa3de1c92dc16a3b73fe805e7d",
+    "shen/releases/43.7/shen/backend.shen": "0375b0debf4af2f96ee801c5b61a7a5f4da710aaf320975c3dbc7d5380ee4b16",
+    "shen/releases/43.7/shen/core.shen": "6bb942e896a492d565cebfc8650e8631eda95da45ca3bd164010557a41b9988b",
+    "shen/releases/43.7/shen/declarations.shen": "8cbe48b07c99a62bc89c2f5159904c6b37a9fa87ac66bf12989d18a7679b7751",
+    "shen/releases/43.7/shen/dict.shen": "2c9ca99d6a5ea8bd204a16b798f67f799648f2b24e9483d07e6d5b84217d2925",
+    "shen/releases/43.7/shen/load.shen": "81c5167bb15667a2b09944b4322dee2cd29479996378aa4387b3abc5eba172ba",
+    "shen/releases/43.7/shen/macros.shen": "ab6fd4d3d1fb9b77c931ceef2f8c457329009d8d9c983bacdcf75969d3cc02ea",
+    "shen/releases/43.7/shen/make.shen": "fce0a0d5ab7766031f9334c0702fb1be73e4758a8be35621e9c5a12bacacc623",
+    "shen/releases/43.7/shen/prolog.shen": "26765c3299a325857b537e7b1e1e5afa7bd760aff754115cb36ccc34b2161237",
+    "shen/releases/43.7/shen/reader.shen": "d5984fec8e33e20b5a8d1bc0659626cdbf2ae8f81191ca98890f6542779155e3",
+    "shen/releases/43.7/shen/sequent.shen": "962aaa34892c8b2e70e256301995ddd2f2de477286665376e78923e4ba0abbfe",
+    "shen/releases/43.7/shen/sys.shen": "70965442d007373f82cbdb1850bfd242e370c6c277119190a2bc93280c6231c7",
+    "shen/releases/43.7/shen/t-star.shen": "480e26c610b593b66f87118ea2fbeacaf34201e42f2279a09decfb9481879168",
+    "shen/releases/43.7/shen/toplevel.shen": "2c972996c4feab1adf7941643a42bdae22c56c60841b921bb4d23c2592e7de2a",
+    "shen/releases/43.7/shen/track.shen": "914fb7b98db4364b97bdcfb60dca68a109f6b1e4037d585e0852337f8d3b6c6c",
+    "shen/releases/43.7/shen/types.shen": "bf20ee7a1df17f567b6f33289bf55f23c9426242c1b15e81df53ce3c2770d2bb",
+    "shen/releases/43.7/shen/writer.shen": "67e7af9b4b038c062203a6af94db13ef1ce62c01c99158e9cdb73e77779cf102",
+    "shen/releases/43.7/shen/yacc.shen": "071996ab926b5259dd371693966fbf105abfde882bffef087bba302f0d76c202"
+  },
+  "expected_outputs": {},
+  "archive": {
+    "repository": "https://github.com/Shen-Language/shen-sources",
+    "tag": "shen-43.7",
+    "commit": "7b1d1305a4acab575cffda344c6048b14b0e37c7",
+    "url": "https://github.com/Shen-Language/shen-sources/releases/download/shen-43.7/ShenOSKernel-43.7.tar.gz",
+    "sha256": "55911dd95b719aa0eaeff8fbd926fcbbb9cfafab04dc01f6e283750b9461e487",
+    "note": "The official ShenOSKernel 43.7 release (tag object 4112f674). shen/releases/43.7/{kl,shen} and shen/test/43.7 are byte-identical copies of the archive's klambda/ (plus LICENSE.txt), sources/ and tests/; scripts/fetch-kernel.sh --check verifies them. shen/src/port is the only local kernel input."
+  }
+}
