@@ -3,12 +3,32 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT = ROOT / 'shen/releases/shenoskernel-43.4.json'
+DEFAULT_KERNEL = '43.7'
+
+def kernel_versions(root=ROOT):
+    """Selectable SHEN_KERNEL values: one per release manifest, newest first."""
+    names = (p.name[len('shenoskernel-'):-len('.json')]
+             for p in (root / 'shen/releases').glob('shenoskernel-*.json'))
+    return sorted(names, reverse=True,
+                  key=lambda v: [int(n) for n in v.split('-')[0].split('.')] + [v])
+
+def kernel_manifest(version=None, root=ROOT):
+    version = version or DEFAULT_KERNEL
+    if version not in kernel_versions(root):
+        raise SystemExit('unknown SHEN_KERNEL %r; supported: %s'
+                         % (version, ' '.join(kernel_versions(root))))
+    return root / 'shen/releases' / ('shenoskernel-%s.json' % version)
+
+def selected_manifest(root=ROOT):
+    """SHEN_RELEASE_MANIFEST (a path) wins over SHEN_KERNEL (a version)."""
+    path = os.environ.get('SHEN_RELEASE_MANIFEST')
+    return Path(path) if path else kernel_manifest(os.environ.get('SHEN_KERNEL'), root)
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -41,6 +61,10 @@ def forms(text):
 def reports(path):
     result = []
     for form in forms(path.read_text()):
+        # From 43.7 one report is conditional on the standard library, which
+        # every manifest here includes, so it always runs.
+        if isinstance(form, list) and form[:2] == ['if', ['package?', 'stlib']] and form[3:] == ['skip']:
+            form = form[2]
         if isinstance(form, list) and form and form[0] == 'report':
             if len(form) < 4 or (len(form) - 2) % 2:
                 raise ValueError('malformed report: ' + str(form[:2]))
@@ -55,8 +79,8 @@ def kernel_files(release):
     return ([release['kernel_directory'] + '/' + m + '.kl' for m in release['modules']]
             + list(release.get('port_modules', [])))
 
-def load_release(path=DEFAULT, root=ROOT):
-    path = Path(path).resolve()
+def load_release(path=None, root=ROOT):
+    path = Path(path or selected_manifest(root)).resolve()
     data = json.loads(path.read_text())
     for key in ('kernel_sha256', 'suite_sha256', 'source_sha256'):
         for name, expected in data[key].items():
@@ -110,10 +134,14 @@ def header(release):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--manifest',type=Path,default=DEFAULT)
+    parser.add_argument('--manifest',type=Path,help='release manifest; default: SHEN_RELEASE_MANIFEST, else SHEN_KERNEL')
+    parser.add_argument('--kernel',help='print the manifest path of this kernel version (empty: the default)')
     parser.add_argument('--kernel-inputs',action='store_true')
     parser.add_argument('--header',type=Path)
-    args=parser.parse_args(); release=load_release(args.manifest)
+    args=parser.parse_args()
+    if args.kernel is not None:
+        print(kernel_manifest(args.kernel).relative_to(ROOT)); return
+    release=load_release(args.manifest)
     if args.header:
         args.header.parent.mkdir(parents=True,exist_ok=True)
         content=header(release)

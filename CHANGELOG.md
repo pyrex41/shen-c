@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+- **Kernel: ShenOSKernel 43.7**, now the default: the official
+  Shen-Language/shen-sources release `shen-43.7` (commit 7b1d130, tarball
+  sha256 `55911dd9…e487`), byte for byte. **43.4 stays supported and certified**;
+  43.2, 43.1-ec16a9f and 43.1 stay selectable.
+- `SHEN_KERNEL=<version>` selects the embedded kernel in Make, CMake and the
+  scripts. `SHEN_RELEASE_MANIFEST` and `RC_RELEASE_MANIFEST` still override it.
+  `compile-shen-rc.sh` now defaults to the CLI's own kernel.
+- **Source compilation of namespace exports.** From 43.5 a namespace's export
+  interface is a list of pairs put on the property vector while the source is
+  read; `compile-kl` refused it with "improper expression list". The
+  `escaped-v1` event format now writes such a pair as `(a #dot b)`.
+- `rc-build` rejects an unknown Yggdrasil `manifest-version` and warns about a
+  `kernel-version` other than 43.4 or 43.7.
+- New tests: dictionary buckets against the kernel's own hash, and the builder
+  manifest gate. CI runs the kernel-dependent gates on 43.4 as well.
+
 ## 0.6.0
 
 - **Kernel: ShenOSKernel 43.4.** Default to the official

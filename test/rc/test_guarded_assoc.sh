@@ -9,7 +9,8 @@ import sys, os,re,subprocess,tempfile
 from pathlib import Path
 root=Path(os.environ['RC_ASSOC_ROOT'])
 # Preserve the entire pinned AST, including its literal newline error suffix.
-kernel=(Path(os.environ.get('RC_ASSOC_KERNEL',root/'shen/src/kl/sys.kl'))).read_text()
+sys.path.insert(0,str(root/'scripts'));from release_manifest import load_release
+kernel=(Path(os.environ.get('RC_ASSOC_KERNEL') or root/load_release(root=root)['kernel_directory']/'sys.kl')).read_text()
 start=kernel.index('(defun assoc ');end=kernel.index('\n\n',start)
 original=kernel[start:end]
 # Same meaning, different structure: the template must not certify it.

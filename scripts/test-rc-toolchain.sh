@@ -21,8 +21,8 @@ root = Path(os.environ['RC_TOOLCHAIN_ROOT']).resolve()
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(root / 'scripts'))
 from rc_native_evidence import native_definition_evidence
-from release_manifest import load_release, digest as release_digest
-release = load_release(Path(os.environ.get('SHEN_RELEASE_MANIFEST', root / 'shen/releases/shenoskernel-43.4.json')))
+from release_manifest import load_release, kernel_files, digest as release_digest
+release = load_release()
 parser = argparse.ArgumentParser(prog='scripts/test-rc-toolchain.sh', description='Fresh standalone RC toolchain acceptance; never runs canonical suite itself.')
 parser.add_argument('--out', type=Path, help='New evidence directory; must not already exist.')
 parser.add_argument('--gc-negative-control', type=Path, default=Path(os.environ['RC_GC_NEGATIVE']) if os.environ.get('RC_GC_NEGATIVE') else None,
@@ -48,6 +48,7 @@ for key in ('CC', 'CFLAGS', 'RC_CFLAGS', 'RC_LDFLAGS', 'ASAN_OPTIONS', 'UBSAN_OP
 if 'CFLAGS' in base_env and 'RC_CFLAGS' not in base_env:
     base_env['RC_CFLAGS'] = base_env['CFLAGS']
 base_env['SHEN_C_HOME'] = str(root)
+base_env['SHEN_RELEASE_MANIFEST'] = str(release['_path'])
 base_env['PKG_CONFIG'] = '/nonexistent/rc-toolchain-pkg-config'
 record['pkg_config'] = base_env['PKG_CONFIG']
 
@@ -63,7 +64,7 @@ def digest(path):
 def snapshot():
     paths = sorted((root / 'src/rc').glob('*.[ch]'))
     paths += [root / name for name in ('tools/rc-build.c', 'Makefile', 'Makefile.rc', 'scripts/compile-shen-rc.sh', 'scripts/test-rc.sh', 'scripts/test-rc-toolchain.sh', 'scripts/rc_native_evidence.py', 'test/rc/test_native_evidence.py')]
-    paths += sorted((root / 'shen/src/kl').glob('*.kl')) + sorted((root / 'shen/src/port').glob('*.kl'))
+    paths += [root / name for name in kernel_files(release)] + [release['_path']]
     return {str(p.relative_to(root)): digest(p) for p in paths}
 
 

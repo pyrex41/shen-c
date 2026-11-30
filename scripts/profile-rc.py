@@ -7,11 +7,11 @@ from pathlib import Path
 import signal
 import subprocess
 import time
-from release_manifest import DEFAULT, digest, load_release, prepare_suite, validate_suite
+from release_manifest import selected_manifest, digest, load_release, prepare_suite, validate_suite
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--cli',type=Path,required=True)
-p.add_argument('--manifest',type=Path,default=DEFAULT)
+p.add_argument('--manifest',type=Path,default=selected_manifest())
 p.add_argument('--out',type=Path,required=True)
 a=p.parse_args();r=load_release(a.manifest);cli=a.cli.resolve();out=a.out.resolve()
 out.mkdir(parents=True,exist_ok=False);work=prepare_suite(r,out/'suite')

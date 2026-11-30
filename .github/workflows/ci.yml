@@ -39,6 +39,8 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Independent toolchain
         run: nix develop -c env CC=${{ matrix.cc }} sh -c '$CC --version | head -n1; python3 --version'
+      - name: Vendored kernel matches its pinned release archive
+        run: nix develop -c scripts/fetch-kernel.sh --check
       - name: Pinned release validator controls
         run: nix develop -c python3 test/rc/test_release_manifest.py
       - name: Default Make and RC unit tests
@@ -62,6 +64,10 @@ jobs:
         run: nix develop -c test/rc/test_reader_capture.sh ./bin/shen-rc
       - name: Native overrides match the pinned kernel's definitions
         run: nix develop -c python3 test/rc/test_kernel_overrides.py bin/shen-c
+      - name: Dictionary buckets agree with the pinned kernel
+        run: nix develop -c python3 test/rc/test_dictionary.py bin/shen-c
+      - name: Builder manifest gate
+        run: nix develop -c python3 test/rc/test_manifest_gate.py bin/rc-build
       - name: Shen source compilation
         run: nix develop -c env CC=${{ matrix.cc }} test/rc/test_source_compile.sh
       - name: Certify pinned release runme.shen
@@ -89,6 +95,52 @@ jobs:
           path: |
             evidence/rc/certify-*/
             evidence/rc/toolchain-*/
+          if-no-files-found: error
+
+  # The jobs above run the default kernel (43.7). Every other certified kernel
+  # builds into the same tree and repeats the kernel-dependent gates.
+  kernel:
+    name: rc-kernel-${{ matrix.kernel }}-${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+        kernel: ['43.4']
+    env:
+      SHEN_KERNEL: ${{ matrix.kernel }}
+      PKG_CONFIG: /nonexistent/shen-rc-pkg-config
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Vendored kernel matches its pinned release archive
+        run: nix develop -c scripts/fetch-kernel.sh --check
+      - name: Build and RC unit tests
+        run: |
+          nix develop -c make CC=clang -j2
+          nix develop -c make CC=clang test
+          test "$(nix develop -c ./bin/shen-c eval -e '(version)' | tail -n1 | tr -d '"')" = "$SHEN_KERNEL"
+      - name: Native overrides and dictionary buckets match the kernel
+        run: |
+          nix develop -c python3 test/rc/test_kernel_overrides.py bin/shen-c
+          nix develop -c python3 test/rc/test_dictionary.py bin/shen-c
+      - name: Builder, guarded templates, reader capture and source compilation
+        run: |
+          nix develop -c python3 test/rc/test_manifest_gate.py bin/rc-build
+          nix develop -c test/rc/test_guarded_assoc.sh bin/rc-build
+          nix develop -c test/rc/test_prolog_fast.sh bin/rc-build
+          nix develop -c test/rc/test_reader_capture.sh ./bin/shen-rc
+          nix develop -c env CC=clang test/rc/test_source_compile.sh
+      - name: Certify pinned release runme.shen
+        run: nix develop -c make CC=clang certify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc-kernel-${{ matrix.kernel }}-${{ matrix.os }}
+          path: evidence/rc/certify-*/
           if-no-files-found: error
 
   sanitize:
