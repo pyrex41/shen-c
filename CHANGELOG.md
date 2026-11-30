@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.7.0
+
 - **Kernel: ShenOSKernel 43.7**, now the default: the official
   Shen-Language/shen-sources release `shen-43.7` (commit 7b1d130, tarball
   sha256 `55911dd9…e487`), byte for byte. **43.4 stays supported and certified**;
