@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 root = Path(os.environ['RC_SOURCE_TEST_ROOT'])
@@ -120,6 +121,58 @@ with workspace as temp:
     alias = subprocess.run([str(root / 'scripts/compile-shen-rc.sh'),str(external_source),str(aliases)],
                            cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=30)
     assert alias.returncode != 0 and 'aliases compiler output' in alias.stderr and external_source.read_text() == '42'
+    # escaped-v1 writes an improper event list as (a #dot b). Malformed tails are
+    # refused, and a symbol of that name still round-trips.
+    builder = str(root / 'scripts/compile-shen-rc.sh')
+    for index, form in enumerate(['(#dot a)', '(a #dot )', '(a #dot b c)']):
+        bad = cwd / ('dotted %d' % index); bad.mkdir()
+        (bad / 'user.kl').write_text(form + '\n')
+        (bad / 'rc.manifest.txt').write_text('user=user.kl\nkernel=kernel.kl\nsource-format=escaped-v1\n')
+        (bad / 'kernel.kl').write_text('')
+        run = subprocess.run([os.environ.get('RC_BUILDER', str(root / 'bin/rc-build')), str(bad), str(bad / 'out')],
+                             env=dict(os.environ, SHEN_C_HOME=str(root)), capture_output=True, text=True, timeout=60)
+        assert run.returncode != 0 and 'malformed dotted tail' in run.stderr, (form, run.stderr)
+    marked = cwd / 'dot symbol.shen'
+    marked.write_text('(if (= (str (hd (tl [a (intern "#dot") b]))) "#dot") dot-ok (simple-error "symbol changed"))\n'
+                      '(defmacro dot-macro [dot-symbol!] -> (intern "#dot"))\n'
+                      '(define dot-name -> (str (protect (dot-symbol!))))\n'
+                      '(if (= (dot-name) "#dot") dot-ok (simple-error "symbol changed"))\n')
+    marked_output = cwd / 'dot output'
+    subprocess.run([builder, str(marked), str(marked_output)], cwd=cwd, check=True, timeout=360)
+    assert '#sym"#dot"' in (marked_output / 'source.kl').read_text()
+    result = subprocess.check_output([str(marked_output / 'app')], cwd=cwd,
+                                     env=dict(os.environ, SHEN_RC_PRINT='1'), text=True, timeout=30)
+    assert result.splitlines()[-1] == 'dot-ok', repr(result)
+    # Namespace exports put property lists of dotted pairs on the property vector
+    # while the source is read. Kernels from 43.5 define them.
+    sys.path.insert(0, str(root / 'scripts'))
+    from release_manifest import load_release
+    release = load_release(root=root)
+    scoped_for = '(defun read-data ' in (root / release['kernel_directory'] / 'stlib.kl').read_text()
+    if '(defun shen.x.namespaces.publish ' in (root / release['kernel_directory'] / 'extension-namespaces.kl').read_text():
+        namespaces = cwd / 'namespaces.shen'
+        loop = '''(package proof-for [proof-for-run]
+  (define proof-for-run N -> (do (for I = 1 to N (set proof-for-last I)) (value proof-for-last))))
+(if (= (proof-for-run 3) 3) loop-ok (simple-error "for loop in a package changed"))
+''' if scoped_for else ''
+        namespaces.write_text(loop + '''(shen.x.namespace owner.ns
+  (export visible visible => renamed)
+  (define visible X -> (+ X 1)))
+(shen.x.namespace user.ns
+  (import owner.ns visible renamed)
+  (define use-it X -> (visible (renamed X))))
+(if (and (= (user.ns.use-it 40) 42)
+         (= (assoc renamed (get owner.ns shen.x.namespaces.exports (value *property-vector*)))
+            [renamed | owner.ns.visible]))
+    namespaces-ok (simple-error "namespace export metadata changed"))
+''')
+        exported = cwd / 'namespace output'
+        subprocess.run([str(root / 'scripts/compile-shen-rc.sh'), str(namespaces), str(exported)], cwd=cwd, check=True, timeout=360)
+        assert ' #dot ' in (exported / 'source-events.kl').read_text(), 'export pairs were not recorded'
+        result = subprocess.check_output([str(exported / 'app')], cwd=cwd,
+                                         env=dict(os.environ, SHEN_RC_PRINT='1'), text=True, timeout=30)
+        assert result.splitlines()[-1] == 'namespaces-ok', repr(result)
+        print('RC Shen source compilation: namespace export/import replay%s PASS' % (' and for-loop in a package' if scoped_for else ''))
     if retained:
         print('Retained source compiler proof:', temp)
     print('RC Shen source compilation: package code/reflection, empty package, macros/global/property replay, datatypes, synonyms, quoted/NUL literals/reflection, numeric symbols, raw defun timing, list patterns, closures, native output, deferred top effects, and invalid-source failure PASS')

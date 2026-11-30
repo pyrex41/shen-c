@@ -70,6 +70,15 @@ static RcValue *read_form(RcContext *ctx,const char **p,unsigned depth,bool esca
             whitespace(p);
             if (**p==')') { ++*p; result=rc_nil(); break; }
             if (!**p) { rc_error(ctx,"KLambda reader: unclosed list"); break; }
+            if (escaped && !strncmp(*p,"#dot",4) && isspace((unsigned char)(*p)[4])) {
+                *p+=4; whitespace(p);
+                if (n && **p && **p!=')') result=read_form(ctx,p,depth+1,escaped);
+                if (result) whitespace(p);
+                if (result && **p==')') ++*p;
+                else if (!rc_has_error(ctx)) { rc_release(result); result=NULL; rc_error(ctx,"KLambda escaped reader: malformed dotted tail"); }
+                else { rc_release(result); result=NULL; }
+                break;
+            }
             RcValue *item=read_form(ctx,p,depth+1,escaped);
             if (!item) break;
             if (n==cap) {

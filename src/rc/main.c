@@ -172,7 +172,9 @@ static bool kl_string(FILE *out,const char *s,size_t n) {
     }
     return fputc('"',out)!=EOF;
 }
-static bool write_kl(RcContext *ctx,FILE *out,RcValue *form,unsigned depth) {
+/* dotted admits an improper list, as (a #dot b). Only reader event data may
+ * hold one: namespace export interfaces are property lists of pairs. */
+static bool write_kl(RcContext *ctx,FILE *out,RcValue *form,unsigned depth,bool dotted) {
     if (depth>2048) { rc_error(ctx,"compile-kl: expression nesting exceeds 2048"); return false; }
     switch (rc_type(form)) {
     case RC_NIL: return fputs("()",out)>=0;
@@ -194,6 +196,7 @@ static bool write_kl(RcContext *ctx,FILE *out,RcValue *form,unsigned depth) {
             (void)strtod(name,&number_end);
             if (number_end!=name && !*number_end) token=false;
         }
+        if (!strcmp(name,"#dot")) token=false;
         if (!token) return fputs("#sym",out)>=0 && kl_string(out,name,rc_text_length(form));
         return fwrite(name,1,rc_text_length(form),out)==rc_text_length(form);
     }
@@ -201,10 +204,13 @@ static bool write_kl(RcContext *ctx,FILE *out,RcValue *form,unsigned depth) {
         if (fputc('(',out)==EOF) return false;
         RcValue *rest=form; bool first=true;
         while (rc_type(rest)==RC_PAIR) {
-            if ((!first && fputc(' ',out)==EOF) || !write_kl(ctx,out,rc_head_borrowed(rest),depth+1)) return false;
+            if ((!first && fputc(' ',out)==EOF) || !write_kl(ctx,out,rc_head_borrowed(rest),depth+1,dotted)) return false;
             first=false; rest=rc_tail_borrowed(rest);
         }
-        if (!rc_is_nil(rest)) { rc_error(ctx,"compile-kl: improper expression list"); return false; }
+        if (!rc_is_nil(rest)) {
+            if (!dotted) { rc_error(ctx,"compile-kl: improper expression list"); return false; }
+            if (fputs(" #dot ",out)<0 || !write_kl(ctx,out,rest,depth+1,dotted)) return false;
+        }
         return fputc(')',out)!=EOF;
     }
     default: rc_error(ctx,"compile-kl: unsupported literal in compiler output"); return false;
@@ -371,7 +377,7 @@ static bool write_reader_events(RcContext *ctx,FILE *out,RcValue *state) {
     size_t i=0;
     for (RcValue *p=events; rc_type(p)==RC_PAIR; p=rc_tail_borrowed(p)) ordered[i++]=rc_head_borrowed(p);
     bool ok=true;
-    while (i && ok) ok=write_kl(ctx,out,ordered[--i],0) && fputc('\n',out)!=EOF;
+    while (i && ok) ok=write_kl(ctx,out,ordered[--i],0,true) && fputc('\n',out)!=EOF;
     free(ordered); rc_release(events); return ok;
 }
 static char *output_identity(RcContext *ctx,const char *path) {
@@ -453,7 +459,7 @@ static bool compile_source(RcContext *ctx,const char *source,const char *output,
          * them; application top levels stay executable in the generated app. */
         RcValue *kl=call(ctx,"shen.shen->kl-h",1,&form);
         if (!kl) { ok=false; break; }
-        ok=write_kl(ctx,pending,kl,0) && fputc('\n',pending)!=EOF;
+        ok=write_kl(ctx,pending,kl,0,false) && fputc('\n',pending)!=EOF;
         rc_release(kl);
         rest=rc_tail_borrowed(rest);
     }

@@ -16,7 +16,7 @@ import signal
 import statistics
 import subprocess
 import time
-from release_manifest import DEFAULT,digest,load_release,prepare_suite,validate_suite
+from release_manifest import digest,load_release,prepare_suite,validate_suite
 OUTPUT_LIMIT=192*1024*1024
 
 def sample_tree(text,symbols):
@@ -72,7 +72,7 @@ def main():
         if key.startswith(('SHEN_','RC_','DYLD_','GC_')):env.pop(key)
     stdin=a.out/'stdin.txt';stdin.write_bytes(b'y\n'*100000)
     record={'scope':'DIAGNOSTIC ONLY: profiler overhead and phase stops; no performance credit',
-            'build_sha256':digest(a.build/'build.json'),'manifest_sha256':digest(DEFAULT),'stdin_sha256':digest(stdin),'runs':runs,'repetitions':a.repetitions,
+            'build_sha256':digest(a.build/'build.json'),'manifest_sha256':digest(r['_path']),'stdin_sha256':digest(stdin),'runs':runs,'repetitions':a.repetitions,
             'harness_sha256':{str(Path(__file__).resolve()):digest(__file__),str(Path(__file__).with_name('release_manifest.py')):digest(Path(__file__).with_name('release_manifest.py'))}}
     def save():(a.out/'result.json').write_text(json.dumps(record,indent=2)+'\n')
     save()

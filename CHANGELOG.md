@@ -9,6 +9,10 @@
 - `SHEN_KERNEL=<version>` selects the embedded kernel in Make, CMake and the
   scripts. `SHEN_RELEASE_MANIFEST` and `RC_RELEASE_MANIFEST` still override it.
   `compile-shen-rc.sh` now defaults to the CLI's own kernel.
+- **Source compilation of namespace exports.** From 43.5 a namespace's export
+  interface is a list of pairs put on the property vector while the source is
+  read; `compile-kl` refused it with "improper expression list". The
+  `escaped-v1` event format now writes such a pair as `(a #dot b)`.
 - `rc-build` rejects an unknown Yggdrasil `manifest-version` and warns about a
   `kernel-version` other than 43.4 or 43.7.
 - New tests: dictionary buckets against the kernel's own hash, and the builder

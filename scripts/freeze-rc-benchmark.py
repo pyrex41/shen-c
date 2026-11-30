@@ -9,10 +9,10 @@ import json
 from pathlib import Path
 import platform
 import subprocess
-from release_manifest import DEFAULT, ROOT, digest, load_release
+from release_manifest import ROOT, digest, load_release, selected_manifest
 
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--manifest',type=Path,default=DEFAULT)
+p.add_argument('--manifest',type=Path,default=selected_manifest())
 p.add_argument('--rc',type=Path,required=True)
 p.add_argument('--rc-generated',type=Path,default=ROOT/'obj/rc/kernel.c',help='Generated kernel C used by this exact RC binary')
 p.add_argument('--boehm',type=Path,required=True)
