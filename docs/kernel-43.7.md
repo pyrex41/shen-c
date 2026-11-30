@@ -45,3 +45,26 @@ overwrites, `hash` and the 37 functions native hash depends on, `shen.hashkey`,
 - Namespace syntax annotators are closures kept in globals. One registered while
   a source file is being read is subject to the existing rule that
   `compile-kl` cannot persist closures.
+
+## Gates
+
+macOS arm64. Certification and the toolchain run at commit `870d3de`; the other
+gates ran on the same `src`, `tools` and build files.
+
+| Gate | 43.7 | 43.4 |
+|---|---|---|
+| `certify-rc.sh` | 157 passed, 0 failed | 154 passed, 0 failed |
+| kernel overrides, dictionary, builder gate | pass | pass |
+| guarded assoc (22), guarded Prolog (38), reader capture (14) | pass | pass |
+| source compilation | pass | pass |
+| CMake/Ninja | build, 27 of 27 tests | build, `(version)` |
+| Yggdrasil `c` parity | 10 of 10 fixtures | 11 of 11 fixtures |
+
+Default kernel only: `make test`, `make counters`, `test-compile-cache.py`,
+`test-compile-fallback.py`, `test-compile-first.py` (four modes),
+`test-rc-toolchain.sh` with the canonical receipt, `nix build .#shen-c`,
+Yggdrasil's `shen_c` Go tests, and the Bifrost corpus at `def3047` (70 pass, 2
+kernel skips, and the two `43.1` version cases, which now report `43.7`).
+
+The sanitizer job was not run. A cold native cache makes the suite much slower
+here (about 480 seconds against 6 warm), so allow `RC_SUITE_TIMEOUT=1500`.
