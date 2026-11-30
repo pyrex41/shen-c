@@ -61,10 +61,11 @@ gates ran on the same `src`, `tools` and build files.
 | Yggdrasil `c` parity | 10 of 10 fixtures | 11 of 11 fixtures |
 
 Default kernel only: `make test`, `make counters`, `test-compile-cache.py`,
-`test-compile-fallback.py`, `test-compile-first.py` (four modes),
+`test-compile-fallback.py`, `test-compile-first.py` (interpret, native cold and warm),
 `test-rc-toolchain.sh` with the canonical receipt, `nix build .#shen-c`,
 Yggdrasil's `shen_c` Go tests, and the Bifrost corpus at `def3047` (70 pass, 2
 kernel skips, and the two `43.1` version cases, which now report `43.7`).
 
-The sanitizer job was not run. A cold native cache makes the suite much slower
-here (about 480 seconds against 6 warm), so allow `RC_SUITE_TIMEOUT=1500`.
+The sanitizer job was not run. The first 43.7 certification spent 485 s in the
+suite and a repeat 6 s, probably because the native compile cache was then warm;
+`RC_SUITE_TIMEOUT=1500` leaves room for a cold run here.
