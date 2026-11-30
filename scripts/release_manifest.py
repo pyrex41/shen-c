@@ -61,6 +61,10 @@ def forms(text):
 def reports(path):
     result = []
     for form in forms(path.read_text()):
+        # From 43.7 one report is conditional on the standard library, which
+        # every manifest here includes, so it always runs.
+        if isinstance(form, list) and form[:2] == ['if', ['package?', 'stlib']] and form[3:] == ['skip']:
+            form = form[2]
         if isinstance(form, list) and form and form[0] == 'report':
             if len(form) < 4 or (len(form) - 2) % 2:
                 raise ValueError('malformed report: ' + str(form[:2]))

@@ -117,7 +117,8 @@ The certification command rebuilds a fresh Boehm-free compiler, compiles all
 23 release KLambda files (kernel, standard library and extensions) and the
 port boot module, runs the pinned community suite in a fresh writable
 directory, and audits both the compiler and generated executable. Passing
-requires **154 passed, 0 failed**, all 40 intermediate reports, successful
+requires every assertion of the selected suite to pass (**157 passed, 0 failed**
+in 41 reports on 43.7; 154 in 40 on 43.4), all intermediate reports, successful
 process exit, matching source hashes, and no Boehm dependencies.
 Each run has bounded execution and a separate evidence directory.
 

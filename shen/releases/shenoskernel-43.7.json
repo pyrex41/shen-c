@@ -34,8 +34,12 @@
   "suite_directory": "shen/test/43.7",
   "suite_entrypoint": "runme.shen",
   "suite_test_source": "kerneltests.shen",
-  "expected_tests": 154,
+  "expected_tests": 157,
   "reports": [
+    {
+      "label": "StLib package syntax",
+      "assertions": 3
+    },
     {
       "label": "S43.1 public functions",
       "assertions": 5

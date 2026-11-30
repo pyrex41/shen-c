@@ -11,8 +11,10 @@ The default kernel is the official Shen-Language/shen-sources release
   `shen/src/{kl,shen}` and `shen/test/43.4`.
 - Select a kernel with `SHEN_KERNEL=<version>` (README, "Kernels").
   `scripts/fetch-kernel.sh --version <version> --check` verifies each.
-- The suite is 154 assertions in 40 reports, as for 43.4. 43.7 adds
-  `regressions/long-forms.shen`, loaded by `runme.shen`.
+- The suite is 157 assertions in 41 reports (43.4: 154 in 40). The new report,
+  "StLib package syntax", runs only when the standard library is loaded, as it
+  is here. 43.7 also adds `regressions/long-forms.shen`, loaded by
+  `runme.shen`.
 
 ## Changed definitions, 43.4 to 43.7
 
