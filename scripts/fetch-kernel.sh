@@ -76,7 +76,19 @@ case $KERNEL_VERSION in
     KERNEL_COMMIT=715824a52b55e9c81a9501df8548ff3edd8411f5
     KERNEL_SHA256=900eedef44f440af78f9395ed06e689ce1604546fc309f5bc7c8bc84cc651920
     KL_DIR=shen/releases/43.1/kl SOURCES_DIR= TESTS_DIR=shen/test/43.1 ;;
-  *) echo "error: unknown kernel version $KERNEL_VERSION; supported: 43.7 43.4 43.2 43.1-ec16a9f 43.1" >&2; exit 2 ;;
+  *)
+    # New community kernels use the same layout as 43.7. Keep each pin
+    # in its verified release manifest instead of duplicating it here.
+    manifest=$(python3 "$(dirname "$0")/release_manifest.py" --kernel "$KERNEL_VERSION")
+    field() {
+      python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["archive"][sys.argv[2]])' "$manifest" "$1"
+    }
+    KERNEL_REPO=Shen-Language/shen-sources KERNEL_TAG=shen-$KERNEL_VERSION
+    KERNEL_COMMIT=$(field commit)
+    KERNEL_SHA256=$(field sha256)
+    KL_DIR=shen/releases/$KERNEL_VERSION/kl
+    SOURCES_DIR=shen/releases/$KERNEL_VERSION/shen
+    TESTS_DIR=shen/test/$KERNEL_VERSION ;;
 esac
 KERNEL_FOLDER=ShenOSKernel-$KERNEL_VERSION
 KERNEL_URL=https://github.com/$KERNEL_REPO/releases/download/$KERNEL_TAG/$KERNEL_FOLDER.tar.gz
