@@ -24,7 +24,8 @@ suite = Path("shen/test") / v
 manifest = release.parent / f"shenoskernel-{v}.json"
 if manifest.exists():
     raise SystemExit("already registered")
-data = json.loads(Path("shen/releases/shenoskernel-43.7.json").read_text())
+baseline = json.loads(Path("bifrost-upgrade.json").read_text())["baseline"]
+data = json.loads(Path(f"shen/releases/shenoskernel-{baseline}.json").read_text())
 shutil.copytree(src / "klambda", release / "kl")
 shutil.copy2(src / "LICENSE.txt", release / "kl")
 shutil.copytree(src / "sources", release / "shen")
