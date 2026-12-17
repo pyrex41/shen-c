@@ -140,3 +140,28 @@ Shen-C: Copyright 2022 Tatsuya Tsuda and contributors,
 [MIT license](LICENSE).
 
 The [43.7 record](docs/kernel-43.7.md) lists the current kernel gates. The [43.1 continuation](docs/qualification/shen-43.1-continuation.md) records the current upgrade, matched comparator, and acceptance gates. Release manifests live in `shen/releases/`; select one with `SHEN_KERNEL` (see [Kernels](#kernels)) or `--manifest` for benchmarks. Historical S42 timings remain separate.
+
+## Reviewing a kernel with Bifrost
+
+Run these optional maintainer commands from the repository root with the
+standard Bifrost CLI, shen-compose 0.4.0, and two verified upstream source
+trees. Set PREVIOUS to the baseline (for example 43.7) and CANDIDATE
+to the new release. No kernel version is encoded in the profile.
+
+```sh
+bifrost kernel review --previous "$PREVIOUS" --kernel "$CANDIDATE" .
+out=$(mktemp -d)
+bifrost kernel compose --kernel "$CANDIDATE" --out "$out" .
+bifrost kernel check --kernel "$CANDIDATE" --out "$out" .
+```
+
+The [upgrade layer](port/bifrost/upgrade.shen)
+anchors checks to **symbol?**, **boolean?**, **not**, **integer?**.
+These checks cover the predicate table in `src/rc/primitives.c`. Review flagged definitions before accepting an upgrade.
+The generated `$out/shen-c/sys.shen` contains only the added checks.
+Load it in a fresh session of the rebuilt port and require a successful exit and
+`BIFROST-PASS shen-c` followed by the expected runtime version.
+To enforce both checks automatically, add `--runner ./shen --runner-arg script`
+before the final dot in the check command for a launcher using `shen script FILE`.
+Adjust the executable and arguments to match your launcher.
+Composition alone does not switch the bundled kernel or certify the port.
