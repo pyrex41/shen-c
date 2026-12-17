@@ -17,7 +17,7 @@
 #include <sys/stat.h>
 
 #ifndef SHEN_RC_VERSION
-#define SHEN_RC_VERSION "0.7.0"
+#define SHEN_RC_VERSION "0.7.1"
 #endif
 
 /* Generated from the bundled complete KL kernel by the independent RC emitter.

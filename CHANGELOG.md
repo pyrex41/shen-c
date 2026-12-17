@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.1
+
+- Adds an optional Bifrost kernel composition profile with port-specific upgrade checks. Use Bifrost v0.11.0 and shen-compose 0.4.0. Kernel defaults and supported versions are unchanged. Reference checks do not certify native 43.9 support.
+
 ## 0.7.0
 
 - **Kernel: ShenOSKernel 43.7**, now the default: the official
