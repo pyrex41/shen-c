@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.7.1
+
+- Added a Bifrost 0.12 upgrade adapter. It stages verified releases, runs native certification and the composed probe, and advances the review baseline independently of the default kernel.
+
 ## 0.7.0
 
 - **Kernel: ShenOSKernel 43.7**, now the default: the official
